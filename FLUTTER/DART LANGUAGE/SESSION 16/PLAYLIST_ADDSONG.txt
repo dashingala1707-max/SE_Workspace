@@ -1,0 +1,28 @@
+import 'dart:io';
+
+void main() {
+
+  Map<String, dynamic> playlist = {};
+
+  stdout.write("Enter playlist name: ");
+  playlist['playlistName'] = stdin.readLineSync()!;
+
+  playlist['songs'] = <String>[];
+
+  stdout.write("Enter the number of songs: ");
+  int n = int.parse(stdin.readLineSync()!);
+
+  for (int i = 1; i <= n; i++) {
+    stdout.write("Enter song $i: ");
+    String song = stdin.readLineSync()!;
+    playlist['songs'].add(song);
+  }
+
+  stdout.write("Enter a new song to add: ");
+  String newSong = stdin.readLineSync()!;
+  playlist['songs'].add(newSong);
+
+  print("\nUpdated Playlist:");
+  print("Playlist Name: ${playlist['playlistName']}");
+  print("Songs: ${playlist['songs']}");
+}

@@ -1,0 +1,24 @@
+import 'dart:io';
+
+void main() {
+  // Taking user input
+  stdout.write("Enter restaurant name: ");
+  String? name = stdin.readLineSync();
+
+  stdout.write("Enter restaurant rating: ");
+  double rating = double.parse(stdin.readLineSync()!);
+
+  stdout.write("Enter restaurant cuisine: ");
+  String? cuisine = stdin.readLineSync();
+
+  // Storing data in a Map
+  Map<String, dynamic> restaurant = {
+    'name': name,
+    'rating': rating,
+    'cuisine': cuisine,
+  };
+
+  // Printing all details in a single line
+  print(
+      "Restaurant: ${restaurant['name']}, Rating: ${restaurant['rating']}, Cuisine: ${restaurant['cuisine']}");
+}

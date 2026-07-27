@@ -1,0 +1,25 @@
+import 'dart:io';
+
+// Function to return display name
+String getUserDisplayName(Map<String, String> user) {
+  return "${user['lastName']}, ${user['firstName']}";
+}
+
+void main() {
+  // Create an empty Map
+  Map<String, String> user = {};
+
+  // Take user input
+  stdout.write("Enter first name: ");
+  user['firstName'] = stdin.readLineSync()!;
+
+  stdout.write("Enter last name: ");
+  user['lastName'] = stdin.readLineSync()!;
+
+  // Call the function
+  String displayName = getUserDisplayName(user);
+
+  // Print the result
+  print("\nInstagram Display Name:");
+  print(displayName);
+}

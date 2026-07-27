@@ -1,0 +1,23 @@
+import 'dart:io';
+
+void main() {
+
+  Map<String, dynamic> product = {};
+
+  stdout.write("Enter product title: ");
+  product['title'] = stdin.readLineSync()!;
+
+  stdout.write("Enter product price: ");
+  product['price'] = double.parse(stdin.readLineSync()!);
+
+  stdout.write("Is the product in stock? (true/false): ");
+  product['inStock'] = stdin.readLineSync()!.toLowerCase() == 'true';
+
+  print("\nOriginal Product:");
+  print(product);
+
+  product['inStock'] = false;
+
+  print("\nUpdated Product:");
+  print(product);
+}
