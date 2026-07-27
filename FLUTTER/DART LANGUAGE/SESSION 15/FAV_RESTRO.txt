@@ -1,0 +1,23 @@
+import 'dart:io';
+
+void main() {
+  List<String> favRestaurants = [];
+
+  print('--- Create Your Favorite Restaurants List ---');
+
+  for (int i = 1; i <= 3; i++) {
+    stdout.write('Enter restaurant name #$i: ');
+    String? input = stdin.readLineSync();
+
+    if (input == null || input.trim().isEmpty) {
+      String fallback = 'Restaurant $i';
+      print('Empty input detected! Defaulting to "$fallback".');
+      favRestaurants.add(fallback);
+    } else {
+      favRestaurants.add(input.trim());
+    }
+  }
+
+  print('\nYour favorite restaurants list has been created:');
+  print(favRestaurants);
+}

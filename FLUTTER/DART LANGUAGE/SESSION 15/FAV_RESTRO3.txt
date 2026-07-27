@@ -1,0 +1,35 @@
+import 'dart:io';
+
+void main() {
+  
+  List<String> favRestaurants = ['Barbeque Nation', "Domino's", 'Hocco', 'Subway'];
+  print('Starting List: $favRestaurants\n');
+
+  
+  print('Executing removeLast()...');
+  String removedLast = favRestaurants.removeLast();
+  print('Removed: "$removedLast"');
+  print('Updated List: $favRestaurants\n');
+
+
+  
+  stdout.write('Enter the exact name of the restaurant you want to remove: ');
+  String? targetInput = stdin.readLineSync();
+  String targetName = targetInput?.trim() ?? '';
+
+  if (targetName.isEmpty) {
+    print('No name entered. Skipping removal step.');
+  } else {
+    
+    bool isRemoved = favRestaurants.remove(targetName);
+    
+    if (isRemoved) {
+      print('Successfully removed "$targetName".');
+    } else {
+      print('Could not find "$targetName" in the list. No changes made.');
+    }
+  }
+
+  
+  print('Final Updated List: $favRestaurants');
+}

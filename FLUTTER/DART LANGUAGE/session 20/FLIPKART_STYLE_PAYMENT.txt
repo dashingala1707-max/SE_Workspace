@@ -1,0 +1,50 @@
+import 'dart:io';
+import 'dart:math';
+
+void main() {
+  // 1. Prompt the user for an amount
+  stdout.write('Enter payment amount (₹): ');
+  String? input = stdin.readLineSync();
+
+  // 2. Validate user input
+  if (input == null || input.trim().isEmpty) {
+    print('Payment Failed: Invalid or empty amount entered.');
+    return;
+  }
+
+  double? amount = double.tryParse(input);
+  if (amount == null || amount <= 0) {
+    print('Payment Failed: Amount must be a positive number.');
+    return;
+  }
+
+  print('\nProcessing your payment of ₹$amount via Flipkart Secure Gateway...');
+
+  // 3. Try-Catch block to handle the simulated payment outcome
+  try {
+    String receipt = processPayment(amount);
+    print(receipt);
+  } catch (e) {
+    print('Payment Failed: $e');
+  }
+}
+
+// Simulated payment function using Random().nextBool()
+String processPayment(double amount) {
+  bool isFailure = Random().nextBool();
+
+  if (isFailure) {
+    // Randomly select a realistic e-commerce error message
+    List<String> failures = [
+      'Bank servers are down.',
+      'Insufficient balance in account.',
+      'Incorrect UPI PIN entered.',
+      'Network timeout. Connection lost.'
+    ];
+    String randomError = failures[Random().nextInt(failures.length)];
+    
+    throw Exception(randomError);
+  }
+
+  return 'Payment Successful! Order placed for ₹$amount.';
+}

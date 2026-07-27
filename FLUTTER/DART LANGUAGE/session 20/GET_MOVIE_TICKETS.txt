@@ -1,0 +1,33 @@
+void main() {
+  // Test case 1: Successful booking
+  try {
+    String result = getMovieTickets(4);
+    print(result);
+  } on TicketLimitException catch (e) {
+    print(e.errorMessage());
+  }
+
+  // Test case 2: Exception handled with custom class
+  try {
+    String result = getMovieTickets(3);
+    print(result);
+  } on TicketLimitException catch (e) {
+    print(e.errorMessage()); 
+  }
+}
+
+// Custom exception class implementing the built-in Exception interface
+class TicketLimitException implements Exception {
+  final String message;
+  
+  TicketLimitException(this.message);
+
+  String errorMessage() => 'Error: $message';
+}
+
+String getMovieTickets(int numberOfTickets) {
+  if (numberOfTickets > 10) {
+    throw TicketLimitException('Cannot book more than 10 tickets');
+  }
+  return 'Tickets Booked';
+}

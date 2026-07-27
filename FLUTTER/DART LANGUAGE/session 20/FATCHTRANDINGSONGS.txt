@@ -1,0 +1,22 @@
+import 'dart:io';
+import 'dart:async';
+
+// Function that simulates fetching trending songs
+Future<String> fetchTrendingSongs(String appName) async {
+  await Future.delayed(Duration(seconds: 2));
+  return "Trending songs fetched successfully from $appName!";
+}
+
+void main() async {
+  // User Input
+  print("Enter the music app name:");
+  String appName = stdin.readLineSync()!;
+
+  print("\nLoading trending songs...\n");
+
+  // Calling the Future function
+  String result = await fetchTrendingSongs(appName);
+
+  print(result);
+  print("Top songs loaded!");
+}

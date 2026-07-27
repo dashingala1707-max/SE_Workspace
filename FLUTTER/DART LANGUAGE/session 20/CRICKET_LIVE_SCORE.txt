@@ -1,0 +1,39 @@
+import 'dart:io';
+import 'dart:math';
+
+void main() async {
+  
+  stdout.write('Enter the match you want to check (e.g., IND vs PAK, AUS vs ENG): ');
+  String? matchName = stdin.readLineSync();
+
+  if (matchName == null || matchName.trim().isEmpty) {
+    matchName = 'Live Match';
+  }
+
+  print('\nConnecting to Cricket API Core... Please wait 1.5 seconds.');
+
+  
+  try {
+    String scoreResult = await fetchCricketScores(matchName.trim());
+    print('\n[SUCCESS] $scoreResult');
+  } catch (error) {
+    print('\n[ERROR] Failed to fetch data: $error');
+  }
+}
+
+Future<String> fetchCricketScores(String matchName) async {
+ 
+  await Future.delayed(const Duration(milliseconds: 1500));
+
+  bool networkFailure = Random().nextInt(4) == 0;
+
+  if (networkFailure) {
+    throw Exception('Gateway Timeout: remote live-score server is unresponsive.');
+  }
+
+  int runs = Random().nextInt(100) + 180; 
+  int wickets = Random().nextInt(6);     
+  double overs = (Random().nextInt(5) + 15) + (Random().nextInt(6) / 10); 
+
+  return 'Live Updates for $matchName -> Score: $runs/$wickets ($overs Overs)';
+}

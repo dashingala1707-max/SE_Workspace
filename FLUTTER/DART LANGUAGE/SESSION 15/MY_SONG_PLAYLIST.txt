@@ -1,0 +1,20 @@
+import 'dart:io';
+
+void main() {
+  
+  Set<String> myPlaylist = {};
+
+  
+  for (int i = 1; i <= 5; i++) {
+    stdout.write("Enter song $i: ");
+    String song = stdin.readLineSync()!;
+
+    myPlaylist.add(song);
+  }
+
+  
+  print("\nMy Playlist:");
+  print(myPlaylist);
+
+  
+}

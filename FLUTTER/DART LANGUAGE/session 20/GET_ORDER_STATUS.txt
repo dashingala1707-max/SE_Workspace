@@ -1,0 +1,21 @@
+import 'dart:io';
+import 'dart:async';
+
+// Function to simulate checking order status
+Future<String> getOrderStatus(String orderId) async {
+  await Future.delayed(Duration(seconds: 3));
+  return "Order ID $orderId: Order Delivered";
+}
+
+void main() async {
+  // User Input
+  print("Enter your Order ID:");
+  String orderId = stdin.readLineSync()!;
+
+  print("\nChecking your order status...\n");
+
+  // Calling the Future function
+  String status = await getOrderStatus(orderId);
+
+  print(status);
+}

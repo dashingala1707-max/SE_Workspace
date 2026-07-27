@@ -1,0 +1,27 @@
+import 'dart:io';
+
+Set<String> filterUniqueCuisines(List<String> cuisines) {
+  return cuisines.toSet();
+}
+
+void main() {
+  List<String> cuisines = [];
+
+  stdout.write("Enter the number of cuisines: ");
+  int n = int.parse(stdin.readLineSync()!);
+
+  for (int i = 1; i <= n; i++) {
+    stdout.write("Enter cuisine $i: ");
+    String cuisine = stdin.readLineSync()!;
+
+    cuisines.add(cuisine);
+  }
+
+  Set<String> uniqueCuisines = filterUniqueCuisines(cuisines);
+
+  print("\nOriginal List:");
+  print(cuisines);
+
+  print("\nUnique Cuisines:");
+  print(uniqueCuisines);
+}

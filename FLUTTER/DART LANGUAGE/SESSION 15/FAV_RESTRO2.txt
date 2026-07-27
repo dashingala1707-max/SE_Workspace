@@ -1,0 +1,30 @@
+import 'dart:io';
+
+void main() {
+  
+  List<String> favRestaurants = ['Barbeque Nation', "Domino's", 'Hocco'];
+  print('Initial List: $favRestaurants\n');
+
+  stdout.write('Enter a new restaurant name to ADD to the list: ');
+  String? newRestaurant = stdin.readLineSync();
+
+  if (newRestaurant == null || newRestaurant.trim().isEmpty) {
+    newRestaurant = 'KFC';
+  }
+  
+  favRestaurants.add(newRestaurant.trim());
+  print('Updated List (After adding "${newRestaurant.trim()}"):');
+  print('$favRestaurants\n');
+
+  String oldName = favRestaurants[1]; 
+  stdout.write('Enter a new name to REPLACE the second restaurant ("$oldName"): ');
+  String? updatedName = stdin.readLineSync();
+
+  if (updatedName == null || updatedName.trim().isEmpty) {
+    updatedName = 'Pizza Hut';
+  }
+
+  favRestaurants[1] = updatedName.trim();
+  print('Updated List (After replacing index 1 with "${updatedName.trim()}"):');
+  print('$favRestaurants');
+}
