@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+
+class SongTitleCard extends StatefulWidget {
+  const SongTitleCard({super.key});
+
+  @override
+  State<SongTitleCard> createState() => _SongTitleCardState();
+}
+
+class _SongTitleCardState extends State<SongTitleCard> {
+  bool isLiked = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        // Song title and artist
+        const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Blinding Lights',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 4),
+            Text(
+              'The Weeknd',
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey,
+              ),
+            ),
+          ],
+        ),
+
+        // Like button
+        IconButton(
+          onPressed: () {
+            setState(() {
+              isLiked = !isLiked;
+            });
+          },
+          icon: Icon(
+            isLiked ? Icons.favorite : Icons.favorite_border,
+            color: isLiked ? Colors.red : Colors.grey,
+            size: 30,
+          ),
+        ),
+      ],
+    );
+  }
+}

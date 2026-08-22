@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const InstaProfile());
+}
+
+class InstaProfile extends StatelessWidget {
+  const InstaProfile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'InstaProfile',
+      theme: ThemeData(
+        primarySwatch: Colors.purple,
+      ),
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('InstaProfile'),
+        ),
+        body: const Center(
+          child: Text('Welcome to InstaProfile'),
+        ),
+      ),
+    );
+  }
+}

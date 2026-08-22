@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+
+class FollowerCountWidget extends StatefulWidget {
+  const FollowerCountWidget({super.key});
+
+  @override
+  State<FollowerCountWidget> createState() => _FollowerCountWidgetState();
+}
+
+class _FollowerCountWidgetState extends State<FollowerCountWidget> {
+  int followers = 1200;
+
+  String formatCount(int count) {
+    if (count >= 1000) {
+      return '${(count / 1000).toStringAsFixed(1)}K';
+    }
+    return count.toString();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          formatCount(followers),
+          style: const TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () {
+            setState(() {
+              followers += 1000;
+            });
+          },
+          child: const Text('Add 1K Followers'),
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+
+class ProductCard extends StatelessWidget {
+  const ProductCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Change these values and press Hot Reload
+    const String productName = 'Wireless Bluetooth Headphones';
+    const String price = '₹1,499';
+
+    return Card(
+      elevation: 4,
+      margin: const EdgeInsets.all(16),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Product image
+            Image.network(
+              'https://via.placeholder.com/300x200',
+              height: 180,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+
+            const SizedBox(height: 12),
+
+                        const Text(
+              productName,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+           
+            Text(
+              price,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.green,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

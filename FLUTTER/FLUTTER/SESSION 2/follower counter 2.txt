@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+
+class FollowerCountWidget extends StatefulWidget {
+  const FollowerCountWidget({super.key});
+
+  @override
+  State<FollowerCountWidget> createState() => _FollowerCountWidgetState();
+}
+
+class _FollowerCountWidgetState extends State<FollowerCountWidget> {
+  int followers = 9000;
+
+  String formatCount(int count) {
+    if (count >= 1000) {
+      return '${(count / 1000).toStringAsFixed(1)}K';
+    }
+    return count.toString();
+  }
+
+  void incrementFollowers() {
+    setState(() {
+      followers += 1000;
+    });
+
+    if (followers >= 10000 && followers - 1000 < 10000) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Milestone reached!'),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          formatCount(followers),
+          style: const TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: incrementFollowers,
+          child: const Text('Add 1K Followers'),
+        ),
+      ],
+    );
+  }
+}
