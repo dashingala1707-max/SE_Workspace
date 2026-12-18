@@ -1,0 +1,32 @@
+
+import 'product.dart';
+
+const double inrPerUnit = 83;
+
+void printCatalogueSummary(List<Product> products) {
+  final int noBrandCount =
+      products.where((product) => product.brand == null).length;
+
+  print('Total Products: ${products.length}');
+
+  print('Products without brand: $noBrandCount');
+
+  if (products.isNotEmpty) {
+    final Product bestRated = products.reduce(
+      (a, b) => a.rating > b.rating ? a : b,
+    );
+
+    print('Best Rated Product: ${bestRated.title}');
+    print('Best Rating: ${bestRated.rating}');
+  }
+
+  print('\nProduct Catalogue:');
+
+  for (final product in products) {
+    final double priceInRupees = product.price * inrPerUnit;
+
+    print(
+      '${product.title} - ₹${priceInRupees.toStringAsFixed(2)}',
+    );
+  }
+}

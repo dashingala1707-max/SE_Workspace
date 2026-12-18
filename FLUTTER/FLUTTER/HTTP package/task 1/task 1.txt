@@ -1,0 +1,150 @@
+
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Catalogue App',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int taps = 0;
+  int elapsedMilliseconds = 0;
+  bool isLoading = false;
+
+  String result = '';
+
+  // Counter button
+  void incrementCounter() {
+    setState(() {
+      taps++;
+    });
+  }
+
+  // Load products and measure request time
+  Future<void> loadProducts() async {
+    setState(() {
+      isLoading = true;
+      result = '';
+    });
+
+    final stopwatch = Stopwatch()..start();
+
+    try {
+      final response = await http.get(
+        Uri.parse(
+          'https://dummyjson.com/products?limit=30&delay=2000',
+        ),
+      );
+
+      stopwatch.stop();
+
+      if (!mounted) return;
+
+      setState(() {
+        elapsedMilliseconds = stopwatch.elapsedMilliseconds;
+        result = response.statusCode == 200
+            ? 'Products loaded successfully!'
+            : 'Failed to load products: ${response.statusCode}';
+        isLoading = false;
+      });
+    } catch (e) {
+      stopwatch.stop();
+
+      if (!mounted) return;
+
+      setState(() {
+        elapsedMilliseconds = stopwatch.elapsedMilliseconds;
+        result = 'Error: $e';
+        isLoading = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Catalogue App'),
+        centerTitle: true,
+      ),
+
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+
+              // Counter button
+              ElevatedButton(
+                onPressed: incrementCounter,
+                child: Text('Taps: $taps'),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Fetch time
+              Text(
+                'Fetched in $elapsedMilliseconds ms',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 25),
+
+              // Load products button
+              ElevatedButton(
+                onPressed: isLoading ? null : loadProducts,
+                child: const Text('Load products'),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Loading indicator
+              if (isLoading)
+                const CircularProgressIndicator(),
+
+              const SizedBox(height: 20),
+
+              // Result message
+              Text(
+                result,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,79 @@
+1.)CREATE
+
+import 'package:http/http.dart' as http;
+
+Future<void> fetchAndPrintProducts() async {
+  final url = Uri.parse(
+    'https://dummyjson.com/products?limit=10',
+  );
+
+  try {
+    final response = await http.get(url);
+
+    print('Status Code: ${response.statusCode}');
+
+    print('Body Length: ${response.body.length}');
+
+    print(
+      'First 150 characters: ${response.body.substring(0, response.body.length > 150 ? 150 : response.body.length)}',
+    );
+
+  } catch (e) {
+    print('Error fetching products: $e');
+  }
+}
+
+
+
+
+
+
+
+
+2.)UPDATE
+
+import 'package:flutter/material.dart';
+import 'product_api.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Catalogue App',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Catalogue App'),
+        centerTitle: true,
+      ),
+
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () async {
+            await fetchAndPrintProducts();
+          },
+          child: const Text('Load products'),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,26 @@
+
+import 'dart:convert';
+import 'product.dart';
+
+void main() {
+  const String responseBody = r'''
+{
+  "id": 1,
+  "title": "Essence Mascara Lash Princess",
+  "price": 9.99,
+  "category": "beauty",
+  "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"
+}
+''';
+
+  final Map<String, dynamic> json =
+      jsonDecode(responseBody) as Map<String, dynamic>;
+
+  final Product product = Product.fromJson(json);
+
+  print('ID: ${product.id}');
+  print('Title: ${product.title}');
+  print('Price: ${product.price}');
+  print('Category: ${product.category}');
+  print('Thumbnail: ${product.thumbnail}');
+}
